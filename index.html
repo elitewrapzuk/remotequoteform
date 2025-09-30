@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Quote — Elite Wrapz</title>
+  <style>
+    :root {
+      --primary: #00b3b3;
+      --primary-dark: #008f8f;
+      --grey-light: #f5f5f5;
+      --grey: #ddd;
+      --grey-dark: #999;
+      --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--grey-light);
+      font-family: var(--font);
+      color: #333;
+    }
+    .form-wrapper {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .form-wrapper h2 {
+      margin-top: 0;
+      text-align: center;
+      color: var(--primary-dark);
+    }
+    .form-wrapper p {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1rem;
+      color: #555;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--grey);
+      border-radius: 4px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: block;
+      margin: 0 auto;
+    }
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+    .required {
+      color: red;
+    }
+    .hidden { display: none; }
+
+    /* Modals */
+    #disclaimerModal, #confirmationModal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    #disclaimerModal .modal-content,
+    #confirmationModal .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: left;
+    }
+    #disclaimerModal .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      overflow-y: auto;
+    }
+    #confirmationModal .modal-content {
+      max-width: 500px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-wrapper">
+   <div style="text-align:center; margin:20px 0;">
+  <img src="elitewrapz.png" alt="Elite Wrapz Logo" style="max-width:220px;height:auto;" />
+</div>
+
+
+    <h2>Get Your Quote Without a Visit</h2>
+    <p>If you’re outside the Midlands, or would prefer not to meet face-to-face, simply fill in this form and we’ll provide your quote remotely.</p>
+
+    <form id="remoteQuoteForm">
+      <!-- Reason -->
+      <div class="form-group">
+        <label for="reason">Why are you filling out this form? <span class="required">*</span></label>
+        <select id="reason" name="reason" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="Out of Area">I live outside the Midlands</option>
+          <option value="No Face to Face">I’d prefer not to have a face-to-face consultation</option>
+        </select>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="form-group hidden" id="disclaimerGroup">
+        <button type="button" id="viewDisclaimerBtn" style="margin-bottom:10px;">View Terms & Conditions</button>
+        <label>
+          <input type="checkbox" id="ackDisclaimer" name="ackDisclaimer" required>
+          I have read and accept the terms
+        </label>
+      </div>
+
+      <!-- Disclaimer Modal -->
+      <div id="disclaimerModal">
+        <div class="modal-content">
+          <h2>Terms & Conditions for Remote Quotes</h2>
+          <p>We understand that you may be out of the area or simply prefer not to have a face-to-face consultation. Nonetheless, to provide you with an accurate and fair quote, the following terms apply:</p>
+          <ol>
+            <li><strong>Colour & Finish Accuracy:</strong> Digital images of vinyl may differ from in-person. Elite Wrapz cannot be held responsible for differences due to screen settings or lighting.</li>
+            <li><strong>Samples:</strong> Physical samples available at £1 each plus £5 postage, deducted from your final invoice if you proceed.</li>
+            <li><strong>Measurements:</strong> Clients must provide accurate measurements. Errors may incur additional costs.</li>
+            <li><strong>Communication:</strong> Clients agree to cooperate in providing details via phone, messages, or email. Lack of communication may cause delays.</li>
+            <li><strong>Quote Validity:</strong> Remote quotes are based on supplied info. Discrepancies found on-site may result in extra charges.</li>
+            <li><strong>Surface Condition & Repairs:</strong> Without a site visit, we cannot confirm repairs. Issues may affect cost and time.</li>
+            <li><strong>Deposit & Booking:</strong> A deposit is required to secure your booking. By proceeding, you accept these terms.</li>
+            <li><strong>Cancellation Policy:</strong> Cancellations after deposit may result in forfeiture. Rescheduling may affect availability.</li>
+            <li><strong>Limitations of Remote Quotes:</strong> Quotes are estimates only. Final pricing may adjust if hidden damage or access issues are found.</li>
+            <li><strong>Client Responsibility:</strong> Surfaces must be clean, dry, and accessible. Delays from unprepared sites may incur charges.</li>
+          </ol>
+          <button type="button" id="closeDisclaimerBtn" style="margin-top:15px;">Close</button>
+        </div>
+      </div>
+
+      <!-- Confirmation Modal -->
+      <div id="confirmationModal">
+        <div class="modal-content">
+          <h2>✅ Thanks!</h2>
+          <p>Your request has been sent successfully.</p>
+          <p>We aim to respond within <strong>48 hours</strong> — please keep an eye on WhatsApp and your email (check your spam folder too).</p>
+          <button type="button" id="closeConfirmationBtn" style="margin-top:15px;">Close</button>
+        </div>
+      </div>
+
+      <!-- Client Details -->
+      <div class="form-group">
+        <label for="firstName">First Name <span class="required">*</span></label>
+        <input type="text" id="firstName" name="firstName" required>
+      </div>
+      <div class="form-group">
+        <label for="lastName">Last Name <span class="required">*</span></label>
+        <input type="text" id="lastName" name="lastName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="address1">Address (Street) <span class="required">*</span></label>
+        <input type="text" id="address1" name="address1" required>
+      </div>
+      <div class="form-group">
+        <label for="address2">Address Line 2</label>
+        <input type="text" id="address2" name="address2">
+      </div>
+      <div class="form-group">
+        <label for="cityCounty">City / County <span class="required">*</span></label>
+        <input type="text" id="cityCounty" name="cityCounty" required>
+      </div>
+      <div class="form-group">
+        <label for="postcode">Post Code <span class="required">*</span></label>
+        <input type="text" id="postcode" name="postcode" required>
+      </div>
+
+      <div class="form-group">
+        <label for="services">What services are you interested in? <span class="required">*</span></label>
+        <select id="services" name="services" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="Kitchen Worktop Wrapping">Kitchen Worktop Wrapping</option>
+          <option value="Kitchen Cupboard Wrapping">Kitchen Cupboard Wrapping</option>
+          <option value="Kitchen Worktop and Cupboard Wrap">Kitchen Worktop and Cupboard Wrap</option>
+          <option value="Commercial Wrapping">Commercial Wrapping</option>
+          <option value="Window Film Installation">Window Film Installation</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group hidden" id="otherServiceGroup">
+        <label for="otherService">Please specify what you’d like wrapped <span class="required">*</span></label>
+        <textarea id="otherService" name="otherService"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Is the surface to be wrapped damaged? <span class="required">*</span></label>
+        <select id="surfaceDamage" name="surfaceDamage" required>
+          <option value="" disabled selected>Select</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+      <div class="form-group hidden" id="damageDetailsGroup">
+        <label for="damageDetails">If “Yes”, please explain <span class="required">*</span></label>
+        <textarea id="damageDetails" name="damageDetails"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="budget">Do you have a budget in mind? <span class="required">*</span></label>
+        <input type="text" id="budget" name="budget" required>
+      </div>
+
+      <div class="form-group">
+        <label for="stylePattern">What style/pattern are you looking for? <span class="required">*</span></label>
+        <select id="stylePattern" name="stylePattern" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="Woodgrain">Woodgrain</option>
+          <option value="Marble">Marble</option>
+          <option value="Stone">Stone</option>
+          <option value="Gloss Colour">Gloss Colour</option>
+          <option value="Matt Colour">Matt Colour</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Images of the area / any damage <span class="required">*</span></label>
+        <p style="font-size:0.95rem; color:#555;">
+          Please send any photos to 
+          <strong>contact@elitewrapz.uk</strong> 
+          and include your <strong>name</strong> in the subject line.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label for="additionalInfo">Any more details you’d like to share <span class="required">*</span></label>
+        <textarea id="additionalInfo" name="additionalInfo" required></textarea>
+      </div>
+
+      <div class="form-group hidden">
+        <label>Should be empty: <input type="text" name="honeypot"></label>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const reasonEl = document.getElementById("reason");
+    const disclaimerGroup = document.getElementById("disclaimerGroup");
+    const ackDisclaimer = document.getElementById("ackDisclaimer");
+    const disclaimerModal = document.getElementById("disclaimerModal");
+    const viewDisclaimerBtn = document.getElementById("viewDisclaimerBtn");
+    const closeDisclaimerBtn = document.getElementById("closeDisclaimerBtn");
+    const confirmationModal = document.getElementById("confirmationModal");
+    const closeConfirmationBtn = document.getElementById("closeConfirmationBtn");
+
+    reasonEl.addEventListener("change", () => {
+      if (reasonEl.value === "Out of Area" || reasonEl.value === "No Face to Face") {
+        disclaimerGroup.classList.remove("hidden");
+        ackDisclaimer.required = true;
+      } else {
+        disclaimerGroup.classList.add("hidden");
+        ackDisclaimer.required = false;
+        ackDisclaimer.checked = false;
+      }
+    });
+
+    viewDisclaimerBtn.addEventListener("click", () => {
+      disclaimerModal.style.display = "flex";
+    });
+    closeDisclaimerBtn.addEventListener("click", () => {
+      disclaimerModal.style.display = "none";
+    });
+
+    closeConfirmationBtn.addEventListener("click", () => {
+      confirmationModal.style.display = "none";
+    });
+
+    document.getElementById("remoteQuoteForm").addEventListener("submit", function(e) {
+      if ((reasonEl.value === "Out of Area" || reasonEl.value === "No Face to Face") && !ackDisclaimer.checked) {
+        e.preventDefault();
+        alert("Please accept the terms before submitting.");
+        return;
+      }
+      e.preventDefault();
+      const form = this;
+      const formData = new FormData(form);
+
+      fetch("https://script.google.com/macros/s/AKfycbzOzEEaxtDfc7g5MUm1sIIilwWX8HB_dE2lKZZWp6tyKEuTz6_drnFSgU4QUGnsZNtO_Q/exec", {
+        method: "POST",
+        body: formData
+      })
+      .then(() => {
+        confirmationModal.style.display = "flex";
+        form.reset();
+        disclaimerGroup.classList.add("hidden");
+      })
+      .catch(() => alert("❌ Sorry, there was an error. Please try again."));
+    });
+  </script>
+
+</body>
+</html>
